@@ -156,7 +156,7 @@
                                     <input hidden name="action" value="update" />
                                     <div class="input-group mb-3">
                                         <input class="form-control" name="fecha" type="date"
-                                            value="{{ $item->fecha ? $item->fecha : '' }}" />
+                                            value="{{ $item->fecha ? $item->fecha : '' }}" style="min-width: fitcontent;" />
                                         <div class="input-group-append">
                                             <button class="btn btn-success" type="submit">Guardar</button>
                                         </div>
