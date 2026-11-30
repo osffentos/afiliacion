@@ -1,0 +1,94 @@
+COLUMN 1 = LONGITUD
+COLUMN 2 = DESDE
+COLUMN 3 = NOMBRE
+COLUMN 4 = DETALLE
+
+// TODO: TRANSFERENCIAS OBRAS SOCIALES
+
+HEADER
+2       1       CODREG      HF
+10      3       CODARCH     TRANSF-DGI
+4       13      SUBCODA     {CODIGO OBRA SOCIAL}
+6       17      USOFUT1     
+8       23      FECPROC     AAAAMMDD
+6       31      HORAPROC    HHMMSS
+64      37      USOFUT2     
+
+TRAILER TFTRANS-DGI
+2       1       CODREG      TF
+10      3       CODARCH     TRANSF-DGI
+4       13      SUBCODA     CODIGO O. SOCIAL
+6       17      USOFUT1     
+8       23      FECPROC     AAAAMMDD
+6       31      HORAPROC    HHMMSS
+9       37      CANTRANS    
+15      46      IMPTOT      13 ENTEROS 2 DECIMALES
+1       61      INDDBCR     
+7       62      Q_REGNOM    
+7       69      Q_TRFNOM    
+15      76      TRFNOM      
+1       91      INDDBCR2    
+3       92      USOFUT2     
+6       95      HIGH-VALUE  
+
+TRANSFERENCIAS EXTERNAS (DEBITOS EXTERNOS)
+
+HEADER
+2       1       IDENT-REG       HF
+3       3       IDENT-ARCH      TEX
+3       6       FILLER          
+1       9       SEPARADOR       -
+3       10      IDENT-ORIG      DGI
+4       13      ORGANISMO       
+6       17      FILLER          
+8       23      FEC-PROC        AAAAMMDD
+6       31      HORA-PROC       HHMMSS
+1564    37      FILLER          
+
+INFO
+4        1,          ORGANISMO
+9        5,          NRO_EXPDTE
+10       14,         FECPROC
+10       24,         FEC_TRANSF
+2        34,         COD_CLAS
+15       36,         TOT_EXPDTE
+4        51,         NRO_CUOTA
+15       55,         IMPORTE
+1        70,         IND_DBCR
+6        71,         PERIODO
+9        77,         NRO_EXPDTE
+9        86,         COD_HOSPIT
+29       95,         REF_EXTERNA
+50       124,        OBSERVAC
+100      174,        JUZGADO
+50       274,        SECRETARIA
+1024     324,        AUTOS
+200      1348,       DET_FACTURA
+53       1548,       FILLER
+
+FOOTER
+2       1       IDENT-REG
+3       3       IDENT-ARCH
+3       6       FILLER
+1       9       SEPARADOR
+3       10      IDENT-ORIG
+4       13      ORGANISMO
+6       17      FILLER
+8       23      FEC-PROC
+6       31      HORA-PROC
+9       37      CANT-REG
+15      46      IMP-TOTAL
+1       61      IND-DB-CR
+1539    62      FILLER
+
+DDJJ-NOMINAS
+
+11      1       CUIT
+50      12      APELLIDO NOMBRE
+20      62      DIRECCION CALLE
+7       82      DIRECCION NRO
+5       89      DIRECCION PISO DPTO
+20      94      LOCALIDAD
+3       114     COD PROV
+8       117     CP
+6       125     COD OS
