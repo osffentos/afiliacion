@@ -1,4 +1,4 @@
 @echo off
 git add .
-git commit -m "marce"
+git commit -m "osffentos"
 git push

@@ -386,7 +386,7 @@ class HelperAfiliado extends Controller
                 DB::raw("MAX(lastAltaSistema.fecha) as lastAltaSistema"),
                 //DB::raw("if(afiliado.activo = false,MAX(lastBajaSistema.fecha),null) as lastBajaSistema"),
                 DB::raw("MAX(lastBajaSistema.fecha) as lastBajaSistema"),
-                'lastBajaSistema.motivo as lastBajaSistemaMotivo',
+                DB::raw("(SELECT b.motivo FROM alta_baja_afiliado_sistema b WHERE b.afiliado_id = afiliado.id AND b.status = 'aprobado' AND b.deleted_at IS NULL AND b.tipo = 'baja' ORDER BY b.fecha DESC, b.id DESC LIMIT 1) as lastBajaSistemaMotivo"),
                 DB::raw("MAX(lastModificacionSistema.fecha) as lastModificacionSistema"),
                 DB::raw("MAX(lastAltaSss.fecha) as lastAltaSss"),
                 //DB::raw("if(afiliado.activo = false,MAX(lastBajaSss.fecha),null) as lastBajaSss"),
