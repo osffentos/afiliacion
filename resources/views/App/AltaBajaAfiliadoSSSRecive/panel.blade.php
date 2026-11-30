@@ -95,7 +95,7 @@
                         <form id="abasUpdate" action="{{route('alta-baja-afiliado-sss-recive.update',['id'=>$item['id'], 'action'=>'update'])}}" method="POST">
                             @csrf
                             <input hidden name="action" value="update" />
-                            <input class="form-control" name="fecha" type="date" value="{{$item->fecha ? $item->fecha : ''}}" />
+                            <input class="form-control" name="fecha" type="date" value="{{$item->fecha ? $item->fecha : ''}}" style="min-width: fit-content;"/>
                         </form>
                     </td>
                     <td>{{$item->user_create}}</td>
