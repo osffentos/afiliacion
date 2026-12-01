@@ -657,20 +657,24 @@ class PadronController extends Controller
                                 ->leftJoin('codigo_postal', 'codigo_postal.id', '=', 'afiliado.localidad_id');
 
                             $query = $query->addSelect(
-                                'filial.descripcion as filial',
-                                'grupo.descripcion as grupo',
-                                'afiliado.cuil_titular',
-                                'afiliado.tipo_parentesco_code as parentesco_codigo',
-                                'afiliado.cuil as cuil_afiliado',
-                                'afiliado.numero_documento',
-                                'afiliado.apellido_nombre as apellido_nombre_afiliado',
-                                'titular.apellido_nombre as apellido_nombre_titular',
-                                'codigo_postal.localidad',
-                                'afiliado.tipo_incapacidad_code as incapacidad',
-                                DB::raw('DATE_FORMAT(afiliado.alta, "%d/%m/%Y") as fecha_alta'),
-                                DB::raw('CASE WHEN afiliado.baja < afiliado.alta THEN "" ELSE DATE_FORMAT(afiliado.baja, "%d/%m/%Y") END as fecha_baja'),
-                                DB::raw('DATE_FORMAT(afiliado.fecha_nacimiento, "%d/%m/%Y") as fecha_nacimiento'),
-                                DB::raw('TIMESTAMPDIFF(YEAR, afiliado.fecha_nacimiento, CURDATE()) AS edad')
+                                'filial.descripcion as Filial',
+                                'grupo.descripcion as Grupo',
+                                'afiliado.cuit_empleador as CUIT',
+                                'afiliado.cuil_titular as Cuil Titular',
+                                'afiliado.tipo_parentesco_code as Parentesco Codigo',
+                                'titular.apellido_nombre as Apellido Nombre Titular',
+                                'afiliado.cuil as Cuil Afiliado',                                
+                                'afiliado.numero_documento as Numero Documento',
+                                'afiliado.apellido_nombre as Apellido Nombre Afiliado',
+                                'codigo_postal.localidad as Localidad',
+                                'codigo_postal.provincia as Provincia',
+                                'afiliado.tipo_incapacidad_code as Incapacidad',                                
+                                DB::raw('DATE_FORMAT(afiliado.alta, "%d/%m/%Y") as `Fecha Alta`'),
+                                DB::raw('CASE WHEN afiliado.baja < afiliado.alta THEN "" ELSE DATE_FORMAT(afiliado.baja, "%d/%m/%Y") END as `Fecha Baja`'),
+                                DB::raw('DATE_FORMAT(afiliado.fecha_nacimiento, "%d/%m/%Y") as `Fecha Nacimiento`'),
+                                DB::raw('TIMESTAMPDIFF(YEAR, afiliado.fecha_nacimiento, CURDATE()) AS Edad'),
+                                'afiliado.telefono_celular as Tel. Celular',
+                                'afiliado.correo as Email'
                             );
 
                             $items = $query->get()->toArray();
